@@ -1,0 +1,134 @@
+---
+import { countdownDurationMs, site } from '../data/site';
+
+interface Props {
+  target: string;
+  origin: string;
+  loopParam?: string;
+}
+
+const { target, origin, loopParam = site.loopParam } = Astro.props;
+const initialSlots = [
+  { label: 'Days', value: '00', key: 'days' },
+  { label: 'Hours', value: '00', key: 'hours' },
+  { label: 'Minutes', value: '00', key: 'minutes' },
+  { label: 'Seconds', value: '00', key: 'seconds' }
+];
+---
+
+<div
+  class="timer-card"
+  data-countdown
+  data-target={target}
+  data-origin={origin}
+  data-loop-param={loopParam}
+  data-duration={countdownDurationMs}
+  data-complete-text="Countdown complete"
+>
+  <div class="timer-head">
+    <div>
+      <p class="timer-kicker">Release clock</p>
+      <h2 class="timer-title">{site.launchDisplay}</h2>
+    </div>
+    <span class="timer-badge">Stops at zero</span>
+  </div>
+
+  <div class="timer-grid" aria-live="off">
+    {initialSlots.map((slot) => (
+      <article class="timer-slot">
+        <p class="timer-value" data-unit={slot.key}>{slot.value}</p>
+        <p class="timer-label">{slot.label}</p>
+      </article>
+    ))}
+  </div>
+
+  <div class="timer-meta">
+    <p class="timer-caption" data-countdown-state>Scheduled</p>
+    <a class="timer-feed" href="/launch-status.json">Machine-readable launch status</a>
+  </div>
+</div>
+
+<script>
+  const roots = document.querySelectorAll('[data-countdown]');
+
+  const pad = (value) => String(value).padStart(2, '0');
+
+  const toParts = (diff) => {
+    const totalSeconds = Math.max(0, Math.floor(diff / 1000));
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    return {
+      days: pad(days),
+      hours: pad(hours),
+      minutes: pad(minutes),
+      seconds: pad(seconds)
+    };
+  };
+
+  roots.forEach((root) => {
+    const target = Date.parse(root.dataset.target || '');
+    const origin = Date.parse(root.dataset.origin || '');
+    const duration = Number(root.dataset.duration || target - origin || 1000);
+    const loopParam = root.dataset.loopParam || 'loop';
+    const completeText = root.dataset.completeText || 'Countdown complete';
+    const statusNode = root.querySelector('[data-countdown-state]');
+    const slots = {
+      days: root.querySelector('[data-unit="days"]'),
+      hours: root.querySelector('[data-unit="hours"]'),
+      minutes: root.querySelector('[data-unit="minutes"]'),
+      seconds: root.querySelector('[data-unit="seconds"]')
+    };
+
+    if (!Number.isFinite(target) || !Number.isFinite(origin)) {
+      return;
+    }
+
+    const loopEnabled = new URLSearchParams(window.location.search).get(loopParam) === '1';
+
+    const resolveTarget = (now) => {
+      if (!loopEnabled || now <= target) {
+        return target;
+      }
+
+      const elapsed = now - target;
+      const jumps = Math.floor(elapsed / duration) + 1;
+      return target + jumps * duration;
+    };
+
+    const paint = (diff) => {
+      const parts = toParts(diff);
+      Object.entries(parts).forEach(([key, value]) => {
+        const node = slots[key];
+        if (node) {
+          node.textContent = value;
+        }
+      });
+    };
+
+    const tick = () => {
+      const now = Date.now();
+      const effectiveTarget = resolveTarget(now);
+      const diff = effectiveTarget - now;
+
+      if (loopEnabled) {
+        statusNode.textContent = 'Loop preview active';
+      }
+
+      if (!loopEnabled && diff <= 0) {
+        paint(0);
+        root.dataset.state = 'complete';
+        statusNode.textContent = completeText;
+        clearInterval(intervalId);
+        return;
+      }
+
+      paint(diff);
+    };
+
+    tick();
+    const intervalId = window.setInterval(tick, 1000);
+  });
+</script>

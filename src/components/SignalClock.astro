@@ -1,0 +1,80 @@
+<div class="signal-stage" aria-hidden="true">
+  <span class="signal-tag signal-tag-top">SVG signal clock</span>
+  <span class="signal-tag signal-tag-bottom">Release motion without Lottie</span>
+
+  <svg class="signal-clock" viewBox="0 0 720 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="signal-sweep" x1="124" y1="154" x2="590" y2="572" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#2D65FF" />
+        <stop offset="100%" stop-color="#FF6A00" />
+      </linearGradient>
+      <linearGradient id="signal-core" x1="280" y1="250" x2="460" y2="470" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#0F172A" />
+        <stop offset="100%" stop-color="#18253D" />
+      </linearGradient>
+      <filter id="signal-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="16" result="blur" />
+        <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0.56  0 0 1 0 0.32  0 0 0 0.2 0" />
+      </filter>
+      <path id="node-orbit-a" d="M360 150C476 150 570 244 570 360C570 476 476 570 360 570C244 570 150 476 150 360C150 244 244 150 360 150Z" />
+      <path id="node-orbit-b" d="M360 206C445 206 514 275 514 360C514 445 445 514 360 514C275 514 206 445 206 360C206 275 275 206 360 206Z" />
+    </defs>
+
+    <rect x="82" y="84" width="556" height="552" rx="48" class="clock-shell" />
+    <rect x="114" y="116" width="492" height="488" rx="38" class="clock-inner" />
+
+    <text x="144" y="156" class="clock-label">Release clock</text>
+    <text x="464" y="156" class="clock-label clock-label-soft">Status feed</text>
+
+    <circle cx="360" cy="360" r="208" class="clock-ring clock-ring-outer" />
+    <circle cx="360" cy="360" r="154" class="clock-ring clock-ring-mid" />
+    <circle cx="360" cy="360" r="96" class="clock-ring clock-ring-core" />
+
+    <path d="M360 178L392 334L532 360" class="clock-hand" />
+    <path d="M228 486C272 462 314 448 360 448C418 448 474 472 520 518" class="clock-scan" />
+    <path d="M194 250C252 196 304 170 360 170C426 170 486 202 538 254" class="clock-track" />
+
+    <g class="clock-pulse" filter="url(#signal-shadow)">
+      <circle cx="360" cy="360" r="66" class="clock-pulse-ring" />
+      <rect x="314" y="314" width="92" height="92" rx="28" fill="url(#signal-core)" />
+      <path d="M360 334L380 344V362C380 386 366 404 360 408C354 404 340 386 340 362V344L360 334Z" class="clock-glyph" />
+      <circle cx="360" cy="360" r="88" class="clock-halo" />
+    </g>
+
+    <g>
+      <circle cx="0" cy="0" r="8" class="clock-node clock-node-a">
+        <animateMotion dur="9s" repeatCount="indefinite">
+          <mpath href="#node-orbit-a" />
+        </animateMotion>
+      </circle>
+      <circle cx="0" cy="0" r="6" class="clock-node clock-node-b">
+        <animateMotion dur="7s" repeatCount="indefinite">
+          <mpath href="#node-orbit-b" />
+        </animateMotion>
+      </circle>
+    </g>
+
+    <g class="clock-panel clock-panel-left">
+      <rect x="148" y="468" width="176" height="90" rx="26" />
+      <text x="174" y="504" class="clock-panel-label">Release state</text>
+      <text x="174" y="532" class="clock-panel-value">Scheduled</text>
+    </g>
+
+    <g class="clock-panel clock-panel-right">
+      <rect x="360" y="196" width="208" height="80" rx="26" />
+      <text x="390" y="232" class="clock-panel-label">Source</text>
+      <text x="390" y="258" class="clock-panel-value">
+        <tspan x="390" dy="0">launch-status.json</tspan>
+      </text>
+    </g>
+
+    <g class="clock-panel clock-panel-bottom">
+      <rect x="332" y="468" width="226" height="90" rx="26" />
+      <text x="366" y="498" class="clock-panel-label">Countdown mode</text>
+      <text x="366" y="522" class="clock-panel-value">
+        <tspan x="366" dy="0">Stop in prod,</tspan>
+        <tspan x="366" dy="20">loop in dev</tspan>
+      </text>
+    </g>
+  </svg>
+</div>

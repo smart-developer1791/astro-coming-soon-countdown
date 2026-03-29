@@ -1,0 +1,24 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#F6F8FC" />
+  <circle cx="156" cy="118" r="190" fill="#2D65FF" fill-opacity="0.1" />
+  <circle cx="1088" cy="82" r="150" fill="#FF6A00" fill-opacity="0.12" />
+  <rect x="94" y="92" width="1012" height="446" rx="40" fill="white" stroke="#101114" stroke-opacity="0.08" />
+  <rect x="126" y="124" width="512" height="382" rx="34" fill="#101114" />
+  <text x="170" y="170" fill="white" font-family="'Space Grotesk', sans-serif" font-size="16" font-weight="700" letter-spacing="0.24em">PULSEFRAME</text>
+  <circle cx="382" cy="312" r="126" stroke="#2D65FF" stroke-width="4" stroke-dasharray="14 18" />
+  <circle cx="382" cy="312" r="92" stroke="#FF6A00" stroke-width="3" stroke-dasharray="10 16" />
+  <path d="M382 196L402 286L490 312" stroke="url(#og-sweep)" stroke-width="8" stroke-linecap="round" />
+  <circle cx="382" cy="312" r="48" fill="#1C2538" stroke="white" stroke-opacity="0.14" stroke-width="2" />
+  <path d="M382 286L398 294V312C398 330 388 344 382 348C376 344 366 330 366 312V294L382 286Z" fill="white" />
+  <text x="700" y="210" fill="#101114" font-family="'Space Grotesk', sans-serif" font-size="20" font-weight="700" letter-spacing="0.18em">COMING SOON</text>
+  <text x="700" y="292" fill="#101114" font-family="'Space Grotesk', sans-serif" font-size="68" font-weight="700">Countdown</text>
+  <text x="700" y="362" fill="#101114" font-family="'Space Grotesk', sans-serif" font-size="68" font-weight="700">that stops</text>
+  <text x="700" y="432" fill="#101114" font-family="'Space Grotesk', sans-serif" font-size="68" font-weight="700">at zero.</text>
+  <text x="700" y="488" fill="#4F5C72" font-family="'Inter', sans-serif" font-size="24">Astro launch page with SVG motion.</text>
+  <defs>
+    <linearGradient id="og-sweep" x1="382" y1="196" x2="490" y2="312" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2D65FF" />
+      <stop offset="1" stop-color="#FF6A00" />
+    </linearGradient>
+  </defs>
+</svg>

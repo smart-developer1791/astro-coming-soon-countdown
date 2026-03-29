@@ -1,0 +1,129 @@
+---
+import Countdown from '../components/Countdown.astro';
+import MainLayout from '../layouts/MainLayout.astro';
+import SignalClock from '../components/SignalClock.astro';
+import { absoluteUrl, site } from '../data/site';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: site.legalName,
+    url: site.url,
+    email: site.email,
+    description: site.description
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: site.name,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    description: site.description,
+    offers: {
+      '@type': 'Offer',
+      availability: 'https://schema.org/PreOrder',
+      price: '0',
+      priceCurrency: 'USD'
+    }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: `${site.name} release window`,
+    startDate: site.launchDate,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
+    location: {
+      '@type': 'VirtualLocation',
+      url: absoluteUrl('/')
+    },
+    description: site.description
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: site.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer
+      }
+    }))
+  }
+];
+---
+
+<MainLayout
+  title="Pulseframe | Honest coming soon countdown"
+  description={site.description}
+  path="/"
+  schema={schema}
+>
+  <section class="shell hero-shell">
+    <div class="hero-copy-wrap">
+      <span class="eyebrow">Scheduled launch page</span>
+      <h1 class="hero-title">{site.heroTitle}</h1>
+      <p class="hero-copy">{site.heroCopy}</p>
+
+      <div class="hero-actions">
+        <a href={site.primaryCta.href} class="button-primary">{site.primaryCta.label}</a>
+        <a href={site.secondaryCta.href} class="button-secondary">{site.secondaryCta.label}</a>
+      </div>
+
+      <p class="hero-note">{site.heroNote}</p>
+
+      <Countdown target={site.launchDate} origin={site.countdownOrigin} />
+    </div>
+
+    <SignalClock />
+  </section>
+
+  <section id="manifest" class="shell section-shell section-tight">
+    <div class="section-head">
+      <span class="eyebrow">Launch manifest</span>
+      <h2 class="section-title">Three details that make the page more useful than a generic teaser</h2>
+      <p class="section-copy">
+        The countdown is only one layer. The page also ships a crawlable launch feed, rich structured data,
+        and a motion system that stays lightweight and readable.
+      </p>
+    </div>
+
+    <div class="manifest-grid">
+      {site.manifest.map((item) => (
+        <article class="manifest-card">
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
+
+    <article class="status-strip">
+      <div>
+        <p class="status-strip-label">Launch status endpoint</p>
+        <h3>/launch-status.json</h3>
+      </div>
+      <p class="status-strip-copy">
+        The same release state is available as JSON for previews, bots, dashboards, and future automations.
+      </p>
+      <a href="/launch-status.json" class="button-secondary compact">Open status feed</a>
+    </article>
+  </section>
+
+  <section id="faq" class="shell section-shell section-tight">
+    <div class="section-head section-head-tight">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="section-title">Short answers for launch timing, indexing, and countdown behavior</h2>
+    </div>
+
+    <div class="faq-grid">
+      {site.faq.map((item) => (
+        <details class="faq-item">
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</MainLayout>

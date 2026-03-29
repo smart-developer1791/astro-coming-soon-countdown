@@ -1,0 +1,20 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="shell footer-shell">
+  <div class="footer-frame">
+    <div>
+      <p class="footer-brand">{site.name}</p>
+      <p class="footer-copy">Honest launch timing, clean metadata, and a lightweight SVG signal clock built on Astro.</p>
+    </div>
+
+    <div class="footer-links" aria-label="Footer links">
+      <a href="#manifest">Launch manifest</a>
+      <a href="#faq">FAQ</a>
+      <a href="/launch-status.json">launch-status.json</a>
+    </div>
+
+    <p class="footer-note">Scheduled for {site.launchDisplay}. Countdown loops only when <code>?loop=1</code> is present during development.</p>
+  </div>
+</footer>
